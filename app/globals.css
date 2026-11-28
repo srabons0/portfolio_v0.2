@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  --ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+html {
+  background: #0a0a0a;
+}
+body {
+  overflow-x: hidden;
+}
+::selection {
+  background: #6aa9ff;
+  color: #0a0a0a;
+}
+@media (hover: hover) and (pointer: fine) {
+  body,
+  a,
+  button {
+    /* cursor: none; */
+  }
+}
+:focus-visible {
+  outline: 2px solid #6aa9ff;
+  outline-offset: 3px;
+}
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #fff;
+}
+.r {
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+.r-hide {
+  opacity: 0;
+  transform: translateY(16px);
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes fall {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+.fall {
+  animation: fall 1.6s var(--ease) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .blink,
+  .fall {
+    animation: none;
+  }
+  .r {
+    transition: opacity 0.3s;
+  }
+  .r-hide {
+    transform: none;
+  }
+}
